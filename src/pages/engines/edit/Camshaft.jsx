@@ -105,9 +105,9 @@ const Camshaft = () => {
 				</Sidebar>
 				<SidebarInputs>
 					<Input>
-						<h1>Lobe Separation:</h1>
-						<p>deg</p>
-						<input
+						<label htmlFor="lobe-separation">Lobe Separation:</label>
+						<p id="lobe-separation-unit">deg</p>
+						<input id="lobe-separation" aria-describedby="lobe-separation-unit"
 							type="number"
 							defaultValue={engine.camshaft.lobe_separation}
 							required
@@ -120,9 +120,9 @@ const Camshaft = () => {
 						/>
 					</Input>
 					<Input>
-						<h1>Base Radius:</h1>
-						<p>inch</p>
-						<input
+						<label htmlFor="base-radius">Base Radius:</label>
+						<p id="base-radius-unit">inch</p>
+						<input id="base-radius" aria-describedby="base-radius-unit"
 							type="number"
 							defaultValue={engine.camshaft.camshaft_base_radius}
 							required
@@ -135,9 +135,9 @@ const Camshaft = () => {
 						/>
 					</Input>
 					<Input>
-						<h1>Intake Lobe Center:</h1>
-						<p>deg</p>
-						<input
+						<label htmlFor="intake-lobe-center">Intake Lobe Center:</label>
+						<p id="intake-lobe-center-unit">deg</p>
+						<input id="intake-lobe-center" aria-describedby="intake-lobe-center-unit"
 							type="number"
 							defaultValue={engine.camshaft.intake_lobe_center}
 							required
@@ -150,9 +150,9 @@ const Camshaft = () => {
 						/>
 					</Input>
 					<Input>
-						<h1>Exhaust Lobe Center:</h1>
-						<p>deg</p>
-						<input
+						<label htmlFor="exhaust-lobe-center">Exhaust Lobe Center:</label>
+						<p id="exhaust-lobe-center-unit">deg</p>
+						<input id="exhaust-lobe-center" aria-describedby="exhaust-lobe-center-unit"
 							type="number"
 							defaultValue={engine.camshaft.exhaust_lobe_center}
 							required

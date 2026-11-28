@@ -141,7 +141,7 @@ const TuningTable2x1D = ({ database, id, setCylinderHead, cylinderHead }) => {
 										<p>{index}</p>
 									</TextCell>
 									<Cell>
-										<input
+										<input aria-label={`Intake ${index}`}
 											id={id}
 											defaultValue={value}
 											type="number"
@@ -170,7 +170,7 @@ const TuningTable2x1D = ({ database, id, setCylinderHead, cylinderHead }) => {
 										<p>{index}</p>
 									</TextCell>
 									<Cell>
-										<input
+										<input aria-label={`Exhaust ${index}`}
 											id={id}
 											defaultValue={value}
 											type="number"

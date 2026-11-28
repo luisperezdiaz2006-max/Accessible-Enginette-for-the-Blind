@@ -32,7 +32,7 @@ const General = () => {
 			<VerticalNav name={vehicle.name} categories={<VehicleNavCategories id={id} />} />
 			<Inputs>
 				<Input>
-					<h1>Name:</h1>
+					<label htmlFor="nameInput">Name:</label>
 					<input
 						id="nameInput"
 						type="text"
@@ -58,9 +58,9 @@ const General = () => {
 					</button>
 				</Input>
 				<Input>
-					<h1>Mass:</h1>
-					<p>kg</p>
-					<input
+					<label htmlFor="mass">Mass:</label>
+					<p id="mass-unit">kg</p>
+					<input id="mass" aria-describedby="mass-unit"
 						type="number"
 						defaultValue={vehicle.mass}
 						required
@@ -73,8 +73,8 @@ const General = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Drag Coefficient:</h1>
-					<input
+					<label htmlFor="drag-coefficient">Drag Coefficient:</label>
+					<input id="drag-coefficient"
 						type="number"
 						defaultValue={vehicle.drag_coefficient}
 						required
@@ -87,9 +87,9 @@ const General = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Cross Sectional Area (separated by comma):</h1>
-					<p>inch, inch</p>
-					<input
+					<label htmlFor="cross-sectional-area-separated-by-comma">Cross Sectional Area (separated by comma):</label>
+					<p id="cross-sectional-area-separated-by-comma-unit">inch, inch</p>
+					<input id="cross-sectional-area-separated-by-comma" aria-describedby="cross-sectional-area-separated-by-comma-unit"
 						type="text"
 						defaultValue={vehicle.cross_sectional_area}
 						required
@@ -100,8 +100,8 @@ const General = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Final Ratio:</h1>
-					<input
+					<label htmlFor="final-ratio">Final Ratio:</label>
+					<input id="final-ratio"
 						type="number"
 						defaultValue={vehicle.diff_ratio}
 						required
@@ -114,9 +114,9 @@ const General = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Tire Radius:</h1>
-					<p>inch</p>
-					<input
+					<label htmlFor="tire-radius">Tire Radius:</label>
+					<p id="tire-radius-unit">inch</p>
+					<input id="tire-radius" aria-describedby="tire-radius-unit"
 						type="number"
 						defaultValue={vehicle.tire_radius}
 						required
@@ -129,9 +129,9 @@ const General = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Rolling Resistance:</h1>
-					<p>N</p>
-					<input
+					<label htmlFor="rolling-resistance">Rolling Resistance:</label>
+					<p id="rolling-resistance-unit">N</p>
+					<input id="rolling-resistance" aria-describedby="rolling-resistance-unit"
 						type="number"
 						defaultValue={vehicle.rolling_resistance}
 						required

@@ -65,18 +65,18 @@ const NewThing = ({ type, close, setThings }) => {
 		<ThingDiv>
 			<Left onSubmit={handleSubmit}>
 				<input
-					id="name_input"
+					id="name_input" aria-label="Name"
 					type="text"
 					placeholder="Name"
 					value={name}
 					onChange={handleNameChange}
 				/>
-				<button type="submit">
-					<img src={edit} alt="edit" />
+				<button type="submit" aria-label={`Create ${type}`}>
+					<img src={edit} alt="" />
 				</button>
 			</Left>
 			<Right>
-				<img src={deleteIcon} alt="Delete" onClick={close} />
+				<button type="button" onClick={close} aria-label="Cancel"><img src={deleteIcon} alt="" /></button>
 			</Right>
 		</ThingDiv>
 	);

@@ -71,7 +71,7 @@ const Input = styled.div`
 	justify-content: center;
 	flex-basis: 300px;
 	flex-grow: 1;
-	> h1 {
+	> label {
 		font-size: 16px;
 		color: #C7D5ED;
 		margin-bottom: 5px;
@@ -187,7 +187,7 @@ const General = () => {
 			<VerticalNav name={engine.name} categories={<EngineNavCategories id={id} />} />
 			<Inputs>
 				<Input>
-				<h1>Name:</h1>
+				<label htmlFor="nameInput">Name:</label>
 					<input
 						id="nameInput"
 						type="text"
@@ -213,9 +213,9 @@ const General = () => {
 					</button>
 				</Input>
 				<Input>
-					<h1>Starter Torque:</h1>
-					<p>lb-ft</p>
-					<input
+					<label htmlFor="starter-torque">Starter Torque:</label>
+					<p id="starter-torque-unit">lb-ft</p>
+					<input id="starter-torque" aria-describedby="starter-torque-unit"
 						type="number"
 						defaultValue={engine.starter_torque}
 						required
@@ -228,9 +228,9 @@ const General = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Starter Speed:</h1>
-					<p>rpm</p>
-					<input
+					<label htmlFor="starter-speed">Starter Speed:</label>
+					<p id="starter-speed-unit">rpm</p>
+					<input id="starter-speed" aria-describedby="starter-speed-unit"
 						type="number"
 						defaultValue={engine.starter_speed}
 						required
@@ -243,9 +243,9 @@ const General = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Redline:</h1>
-					<p>rpm</p>
-					<input
+					<label htmlFor="redline">Redline:</label>
+					<p id="redline-unit">rpm</p>
+					<input id="redline" aria-describedby="redline-unit"
 						type="number"
 						defaultValue={engine.redline}
 						required
@@ -258,9 +258,9 @@ const General = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Simulation Frequency:</h1>
-					<p>Hz</p>
-					<input
+					<label htmlFor="simulation-frequency">Simulation Frequency:</label>
+					<p id="simulation-frequency-unit">Hz</p>
+					<input id="simulation-frequency" aria-describedby="simulation-frequency-unit"
 						type="number"
 						defaultValue={engine.simulation_frequency}
 						step={100}

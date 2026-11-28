@@ -33,8 +33,8 @@ const Sound = () => {
 			<VerticalNav name={engine.name} categories={<EngineNavCategories id={id} />} />
 			<Inputs>
 				<Input>
-					<h1>Low Frequency Noise:</h1>
-					<input
+					<label htmlFor="low-frequency-noise">Low Frequency Noise:</label>
+					<input id="low-frequency-noise"
 						type="number"
 						defaultValue={engine.sound.noise}
 						required
@@ -48,8 +48,8 @@ const Sound = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>High Frequency Noise:</h1>
-					<input
+					<label htmlFor="high-frequency-noise">High Frequency Noise:</label>
+					<input id="high-frequency-noise"
 						type="number"
 						defaultValue={engine.sound.jitter}
 						required
@@ -63,8 +63,8 @@ const Sound = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>High Frequency Gain:</h1>
-					<input
+					<label htmlFor="high-frequency-gain">High Frequency Gain:</label>
+					<input id="high-frequency-gain"
 						type="number"
 						defaultValue={engine.sound.hf_gain}
 						required

@@ -35,9 +35,9 @@ const Distributor = () => {
 			<VerticalNav name={engine.name} categories={<EngineNavCategories id={id} />} />
 			<Inputs>
 				<Input>
-					<h1>Rev Limit:</h1>
-					<p>rpm</p>
-					<input
+					<label htmlFor="rev-limit">Rev Limit:</label>
+					<p id="rev-limit-unit">rpm</p>
+					<input id="rev-limit" aria-describedby="rev-limit-unit"
 						type="number"
 						defaultValue={engine.distributor.rev_limit}
 						required
@@ -50,9 +50,9 @@ const Distributor = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Limiter Duration:</h1>
-					<p>?</p>
-					<input
+					<label htmlFor="limiter-duration">Limiter Duration:</label>
+					<p id="limiter-duration-unit">?</p>
+					<input id="limiter-duration" aria-describedby="limiter-duration-unit"
 						type="number"
 						defaultValue={engine.distributor.limiter_duration}
 						required
@@ -65,7 +65,7 @@ const Distributor = () => {
 					/>
 				</Input>
 				<Input>
-					<table border="1">
+					<table border="1" aria-label="Firing order">
 						<thead>
 							Firing Order (starts from 0 ex. 0,1,2 instead of 1,2,3)
 						</thead>
@@ -73,7 +73,7 @@ const Distributor = () => {
 							<tr>
 								{engine.distributor.firing_order.map((timing, index) => {
 									return (<td>
-										<input
+										<input aria-label={`Firing order position ${index + 1}`}
 											type="number"
 											defaultValue={timing}
 											required
@@ -86,27 +86,27 @@ const Distributor = () => {
 									</td>)
 								})}
 								<td>
-									<button onClick={() => {
+									<button type="button" aria-label="Add firing order entry" onClick={() => {
 										// let gears = transmission.gears;
 										engine.distributor.firing_order.push(1);
 										DB.Thing.ChangeParam({ type: "engine", name: engine.name, path: "distributor.firing_order", value: "[" + engine.distributor.firing_order + "]"});
 										setEngine(DB.GetEngine(id));
-									}}><img src={plus}></img></button>
+									}}><img src={plus} alt=""></img></button>
 								</td>
 								<td>
-									<button onClick={() => {
+									<button type="button" aria-label="Remove firing order entry" onClick={() => {
 										// let gears = transmission.gears;
 										engine.distributor.firing_order.pop();
 										DB.Thing.ChangeParam({ type: "engine", name: engine.name, path: "distributor.firing_order", value: "[" + engine.distributor.firing_order + "]"});
 										setEngine(DB.GetEngine(id));
-									}}><img src={minus}></img></button>
+									}}><img src={minus} alt=""></img></button>
 								</td>
 							</tr>
 						</tbody>
 					</table>
 				</Input>
 				<Input>
-					<table border="1">
+					<table border="1" aria-label="Timing curve">
 						<thead>
 							Timing Curve
 						</thead>
@@ -114,7 +114,7 @@ const Distributor = () => {
 							{engine.distributor.timing_curve.map((value, index) => {
 								return (<tr>
 									<td>
-										<input
+										<input aria-label={`Timing curve point ${index + 1} rpm`}
 											type="number"
 											defaultValue={value[0]}
 											required
@@ -126,7 +126,7 @@ const Distributor = () => {
 											}}/>
 									</td>
 									<td>
-										<input
+										<input aria-label={`Timing curve point ${index + 1} timing`}
 											type="number"
 											defaultValue={value[1]}
 											required
@@ -141,19 +141,19 @@ const Distributor = () => {
 							})}
 							<tr>
 								<td>
-									<button onClick={() => {
+									<button type="button" aria-label="Add timing point" onClick={() => {
 										let last = engine.distributor.timing_curve[engine.distributor.timing_curve.length-1];
 										engine.distributor.timing_curve.push([last[0]+1000, last[1]]);
 										DB.Thing.ChangeParam({ type: "engine", name: engine.name, path: "distributor.timing_curve", value: "[" + engine.distributor.timing_curve.map(a => { return "[" + a.join(",") + "]"; }).join(",") + "]"});
 										setEngine(DB.GetEngine(id));
-									}}><img src={plus}></img></button>
+									}}><img src={plus} alt=""></img></button>
 								</td>
 								<td>
-									<button onClick={() => {
+									<button type="button" aria-label="Remove timing point" onClick={() => {
 										engine.distributor.timing_curve.pop();
 										DB.Thing.ChangeParam({ type: "engine", name: engine.name, path: "distributor.timing_curve", value: "[" + engine.distributor.timing_curve.map(a => { return "[" + a.join(",") + "]"; }).join(",") + "]"});
 										setEngine(DB.GetEngine(id));
-									}}><img src={minus} alt="minus"></img></button>
+									}}><img src={minus} alt=""></img></button>
 								</td>
 							</tr>
 						</tbody>

@@ -33,9 +33,9 @@ const Exhaust = () => {
 			<VerticalNav name={engine.name} categories={<EngineNavCategories id={id} />} />
 			<Inputs>
 				<Input>
-					<h1>Length:</h1>
-					<p>inch</p>
-					<input
+					<label htmlFor="length">Length:</label>
+					<p id="length-unit">inch</p>
+					<input id="length" aria-describedby="length-unit"
 						type="number"
 						defaultValue={engine.exhaust.exhaust_length}
 						required

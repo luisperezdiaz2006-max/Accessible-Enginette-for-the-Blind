@@ -31,10 +31,16 @@ const Top = styled.div`
 		gap: 10px;
 		display: flex;
 	}
-	> img {
+	button {
+		background: none;
+		border: none;
+		padding: 0;
+		cursor: pointer;
+		display: flex;
+	}
+	button > img {
 		width: 30px;
 		height: 30px;
-		cursor: pointer;
 	}
 `;
 
@@ -82,7 +88,7 @@ const Engines = () => {
 					<Top>
 						<h3>Engines</h3>
 						<div>
-							<img src={plus} onClick={toggleIsNewActive} alt="New" />
+							<button type="button" onClick={toggleIsNewActive} aria-label="New engine"><img src={plus} alt="" /></button>
 						</div>
 					</Top>
 					<EnginesDiv>

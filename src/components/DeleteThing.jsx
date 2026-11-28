@@ -65,8 +65,14 @@ const Top = styled.div`
 		font-weight: bold;
 		color: #BEC2C8;
 	}
-	> img {
+	> button {
+		background: none;
+		border: none;
+		padding: 0;
 		cursor: pointer;
+		display: flex;
+	}
+	> button > img {
 		width: 30px;
 		height: 30px;
 		transform: rotate(45deg);
@@ -93,11 +99,9 @@ const DeleteThing = ({
 			<DeleteConfirmation>
 				<Top>
 					<h3>{clicked}</h3>
-					<img
-						src={plus}
-						alt="cancelButton"
-						onClick={handleCloseClick}
-					/>
+					<button type="button" onClick={handleCloseClick} aria-label="Cancel">
+						<img src={plus} alt="" />
+					</button>
 				</Top>
 				<p>Are you sure you want to delete this engine?</p>
 				<button onClick={handleDeleteClick}>Delete</button>

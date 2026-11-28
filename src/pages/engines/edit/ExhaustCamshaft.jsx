@@ -47,9 +47,9 @@ const ExhaustCamshaft = () => {
 				</Sidebar>
 				<SidebarInputs>
 					<Input>
-						<h1>Lift:</h1>
-						<p>thou</p>
-						<input
+						<label htmlFor="lift">Lift:</label>
+						<p id="lift-unit">thou</p>
+						<input id="lift" aria-describedby="lift-unit"
 							type="number"
 							defaultValue={engine.camshaft.exhaust.lift}
 							required
@@ -62,9 +62,9 @@ const ExhaustCamshaft = () => {
 						/>
 					</Input>
 					<Input>
-						<h1>Duration:</h1>
-						<p>deg</p>
-						<input
+						<label htmlFor="duration">Duration:</label>
+						<p id="duration-unit">deg</p>
+						<input id="duration" aria-describedby="duration-unit"
 							type="number"
 							defaultValue={engine.camshaft.exhaust.duration}
 							required
@@ -77,8 +77,8 @@ const ExhaustCamshaft = () => {
 						/>
 					</Input>
 					<Input>
-						<h1>Gamma:</h1>
-						<input
+						<label htmlFor="gamma">Gamma:</label>
+						<input id="gamma"
 							type="number"
 							defaultValue={engine.camshaft.exhaust.gamma}
 							required
@@ -91,8 +91,8 @@ const ExhaustCamshaft = () => {
 						/>
 					</Input>
 					<Input>
-						<h1>Steps:</h1>
-						<input
+						<label htmlFor="steps">Steps:</label>
+						<input id="steps"
 							type="number"
 							defaultValue={engine.camshaft.exhaust.steps}
 							required

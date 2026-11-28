@@ -33,9 +33,9 @@ const Cylinderhead = () => {
 			<VerticalNav name={engine.name} categories={<EngineNavCategories id={id} />} />
 			<Inputs>
 				<Input>
-					<h1>Chamber Volume:</h1>
-					<p>cc</p>
-					<input
+					<label htmlFor="chamber-volume">Chamber Volume:</label>
+					<p id="chamber-volume-unit">cc</p>
+					<input id="chamber-volume" aria-describedby="chamber-volume-unit"
 						type="number"
 						defaultValue={engine.head.chamber_volume}
 						required
@@ -48,9 +48,9 @@ const Cylinderhead = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Intake Runner Volume:</h1>
-					<p>cc</p>
-					<input
+					<label htmlFor="intake-runner-volume">Intake Runner Volume:</label>
+					<p id="intake-runner-volume-unit">cc</p>
+					<input id="intake-runner-volume" aria-describedby="intake-runner-volume-unit"
 						type="number"
 						defaultValue={engine.head.intake_runner_volume}
 						required
@@ -64,9 +64,9 @@ const Cylinderhead = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Intake Runner Cross Section:</h1>
-					<p>cc, cc</p>
-					<input
+					<label htmlFor="intake-runner-cross-section">Intake Runner Cross Section:</label>
+					<p id="intake-runner-cross-section-unit">cc, cc</p>
+					<input id="intake-runner-cross-section" aria-describedby="intake-runner-cross-section-unit"
 						type="text"
 						defaultValue={engine.head.intake_runner_cross_section}
 						required
@@ -77,9 +77,9 @@ const Cylinderhead = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Exhaust Runner Volume:</h1>
-					<p>cc</p>
-					<input
+					<label htmlFor="exhaust-runner-volume">Exhaust Runner Volume:</label>
+					<p id="exhaust-runner-volume-unit">cc</p>
+					<input id="exhaust-runner-volume" aria-describedby="exhaust-runner-volume-unit"
 						type="number"
 						defaultValue={engine.head.exhaust_runner_volume}
 						required
@@ -93,9 +93,9 @@ const Cylinderhead = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Exhaust Runner Cross Section:</h1>
-					<p>cc, cc</p>
-					<input
+					<label htmlFor="exhaust-runner-cross-section">Exhaust Runner Cross Section:</label>
+					<p id="exhaust-runner-cross-section-unit">cc, cc</p>
+					<input id="exhaust-runner-cross-section" aria-describedby="exhaust-runner-cross-section-unit"
 						type="text"
 						defaultValue={engine.head.exhaust_runner_cross_section}
 						required
@@ -107,7 +107,7 @@ const Cylinderhead = () => {
 				</Input>
 				<div style={{display: "flex", gap: "20px"}}>
 					<Input>
-						<table border="1">
+						<table border="1" aria-label="Intake flow (cc)">
 							<thead>
 								Intake Flow (cc)
 							</thead>
@@ -115,7 +115,7 @@ const Cylinderhead = () => {
 								{engine.head.intake_flow.map((value, index) => {
 									return (<tr>
 										<td>
-											<input
+											<input aria-label={`Intake flow point ${index + 1}`}
 												type="number"
 												defaultValue={value}
 												required
@@ -132,7 +132,7 @@ const Cylinderhead = () => {
 						</table>
 					</Input>
 					<Input>
-						<table border="1">
+						<table border="1" aria-label="Exhaust flow (cc)">
 							<thead>
 								Exhaust Flow (cc)
 							</thead>
@@ -140,7 +140,7 @@ const Cylinderhead = () => {
 								{engine.head.exhaust_flow.map((value, index) => {
 									return (<tr>
 										<td>
-											<input
+											<input aria-label={`Exhaust flow point ${index + 1}`}
 												type="number"
 												defaultValue={value}
 												required

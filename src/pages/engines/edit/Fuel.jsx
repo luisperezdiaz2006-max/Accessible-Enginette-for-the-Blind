@@ -44,9 +44,9 @@ const Fuel = () => {
 			<VerticalNav name={engine.name} categories={<EngineNavCategories id={id} />} />
 			<Inputs>
 				<Input>
-					<h1>Molecular Mass:</h1>
-					<p>g</p>
-					<input
+					<label htmlFor="molecular-mass">Molecular Mass:</label>
+					<p id="molecular-mass-unit">g</p>
+					<input id="molecular-mass" aria-describedby="molecular-mass-unit"
 						type="number"
 						defaultValue={engine.fuel.molecular_mass}
 						required
@@ -59,9 +59,9 @@ const Fuel = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Energy Density:</h1>
-					<p>kJ/g</p>
-					<input
+					<label htmlFor="energy-density">Energy Density:</label>
+					<p id="energy-density-unit">kJ/g</p>
+					<input id="energy-density" aria-describedby="energy-density-unit"
 						type="number"
 						defaultValue={engine.fuel.energy_density}
 						required
@@ -74,9 +74,9 @@ const Fuel = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Density:</h1>
-					<p>kg/L</p>
-					<input
+					<label htmlFor="density">Density:</label>
+					<p id="density-unit">kg/L</p>
+					<input id="density" aria-describedby="density-unit"
 						type="number"
 						defaultValue={engine.fuel.density}
 						required
@@ -89,8 +89,8 @@ const Fuel = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Molecular AFR:</h1>
-					<input
+					<label htmlFor="molecular-afr">Molecular AFR:</label>
+					<input id="molecular-afr"
 						type="number"
 						defaultValue={engine.fuel.molecular_afr}
 						required
@@ -103,8 +103,8 @@ const Fuel = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Max Burning Efficiency:</h1>
-					<input
+					<label htmlFor="max-burning-efficiency">Max Burning Efficiency:</label>
+					<input id="max-burning-efficiency"
 						type="number"
 						defaultValue={engine.fuel.max_burning_efficiency}
 						required
@@ -117,8 +117,8 @@ const Fuel = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Burning Efficiency Randomness:</h1>
-					<input
+					<label htmlFor="burning-efficiency-randomness">Burning Efficiency Randomness:</label>
+					<input id="burning-efficiency-randomness"
 						type="number"
 						defaultValue={engine.fuel.burning_efficiency_randomness}
 						required
@@ -131,8 +131,8 @@ const Fuel = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Low Efficiency Randomness:</h1>
-					<input
+					<label htmlFor="low-efficiency-randomness">Low Efficiency Randomness:</label>
+					<input id="low-efficiency-randomness"
 						type="number"
 						defaultValue={engine.fuel.low_efficiency_attenuation}
 						required
@@ -145,8 +145,8 @@ const Fuel = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Max Turbulence Effect:</h1>
-					<input
+					<label htmlFor="max-turbulence-effect">Max Turbulence Effect:</label>
+					<input id="max-turbulence-effect"
 						type="number"
 						defaultValue={engine.fuel.max_turbulence_effect}
 						required
@@ -159,8 +159,8 @@ const Fuel = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Max Dilution Effect:</h1>
-					<input
+					<label htmlFor="max-dilution-effect">Max Dilution Effect:</label>
+					<input id="max-dilution-effect"
 						type="number"
 						defaultValue={engine.fuel.max_dilution_effect}
 						required

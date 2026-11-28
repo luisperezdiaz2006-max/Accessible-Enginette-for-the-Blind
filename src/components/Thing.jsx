@@ -29,6 +29,14 @@ const Right = styled.div`
 	align-items: center;
 	gap: 8px;
 	cursor: pointer;
+	> button {
+		background: none;
+		border: none;
+		padding: 0;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+	}
 `;
 
 const Thing = ({ type, name, setClicked, toggleIsDeleteActive }) => {
@@ -41,10 +49,10 @@ const Thing = ({ type, name, setClicked, toggleIsDeleteActive }) => {
 		<ThingDiv>
 			<p>{name}</p>
 			<Right>
-				<Link to={`/${type}s/${DB.ID(name)}/edit/general`}>
-					<img src={editIcon} alt="Edit" />
+				<Link to={`/${type}s/${DB.ID(name)}/edit/general`} aria-label={`Edit ${name}`}>
+					<img src={editIcon} alt="" />
 				</Link>
-				<img src={deleteIcon} alt="Delete" onClick={handleClick} />
+				<button type="button" onClick={handleClick} aria-label={`Delete ${name}`}><img src={deleteIcon} alt="" /></button>
 			</Right>
 		</ThingDiv>
 	);

@@ -33,9 +33,9 @@ const Intake = () => {
 			<VerticalNav name={engine.name} categories={<EngineNavCategories id={id} />} />
 			<Inputs>
 				<Input>
-					<h1>Plenum Volume:</h1>
-					<p>L</p>
-					<input
+					<label htmlFor="plenum-volume">Plenum Volume:</label>
+					<p id="plenum-volume-unit">L</p>
+					<input id="plenum-volume" aria-describedby="plenum-volume-unit"
 						type="number"
 						defaultValue={engine.intake.plenum_volume}
 						required
@@ -48,9 +48,9 @@ const Intake = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Plenum Cross Section Area:</h1>
-					<p>cm²</p>
-					<input
+					<label htmlFor="plenum-cross-section-area">Plenum Cross Section Area:</label>
+					<p id="plenum-cross-section-area-unit">cm²</p>
+					<input id="plenum-cross-section-area" aria-describedby="plenum-cross-section-area-unit"
 						type="number"
 						defaultValue={engine.intake.plenum_cross_section_area}
 						required
@@ -63,9 +63,9 @@ const Intake = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Flow Rate:</h1>
-					<p>k_carb</p>
-					<input
+					<label htmlFor="flow-rate">Flow Rate:</label>
+					<p id="flow-rate-unit">k_carb</p>
+					<input id="flow-rate" aria-describedby="flow-rate-unit"
 						type="number"
 						defaultValue={engine.intake.intake_flow_rate}
 						required
@@ -78,9 +78,9 @@ const Intake = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Runner Flow Rate:</h1>
-					<p>k_carb</p>
-					<input
+					<label htmlFor="runner-flow-rate">Runner Flow Rate:</label>
+					<p id="runner-flow-rate-unit">k_carb</p>
+					<input id="runner-flow-rate" aria-describedby="runner-flow-rate-unit"
 						type="number"
 						defaultValue={engine.intake.runner_flow_rate}
 						required
@@ -93,9 +93,9 @@ const Intake = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Runner Length:</h1>
-					<p>inch</p>
-					<input
+					<label htmlFor="runner-length">Runner Length:</label>
+					<p id="runner-length-unit">inch</p>
+					<input id="runner-length" aria-describedby="runner-length-unit"
 						type="number"
 						defaultValue={engine.intake.runner_length}
 						required
@@ -108,9 +108,9 @@ const Intake = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Idle Flow Rate:</h1>
-					<p>k_carb</p>
-					<input
+					<label htmlFor="idle-flow-rate">Idle Flow Rate:</label>
+					<p id="idle-flow-rate-unit">k_carb</p>
+					<input id="idle-flow-rate" aria-describedby="idle-flow-rate-unit"
 						type="number"
 						defaultValue={engine.intake.idle_flow_rate}
 						required
@@ -123,9 +123,9 @@ const Intake = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Idle Throttle Plate Position:</h1>
-					<p>%</p>
-					<input
+					<label htmlFor="idle-throttle-plate-position">Idle Throttle Plate Position:</label>
+					<p id="idle-throttle-plate-position-unit">%</p>
+					<input id="idle-throttle-plate-position" aria-describedby="idle-throttle-plate-position-unit"
 						type="number"
 						defaultValue={engine.intake.idle_throttle_plate_position}
 						required

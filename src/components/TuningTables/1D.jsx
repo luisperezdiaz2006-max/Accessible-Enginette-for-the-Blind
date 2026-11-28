@@ -178,7 +178,7 @@ const TuningTable1D = ({rpms, distributor, database, id, setArray, setDistributo
 						console.log(styles);
 						return(
 							<Cell style={styles} key={element[1] + (Math.random() % 1000)}>
-								<input
+								<input aria-label={`Timing at ${element[0]} rpm`}
 									key={element[1] + (Math.random() % 1000)}
 									id={"value" + element[0]}
 									type="number"

@@ -34,7 +34,7 @@ const General = () => {
 			<VerticalNav name={transmission.name} categories={<TransmissionNavCategories id={id} />} />
 			<Inputs>
 				<Input>
-				<h1>Name:</h1>
+				<label htmlFor="nameInput">Name:</label>
 					<input
 						id="nameInput"
 						type="text"
@@ -60,9 +60,9 @@ const General = () => {
 					</button>
 				</Input>
 				<Input>
-					<h1>Max Clutch Torque:</h1>
-					<p>Nm</p>
-					<input
+					<label htmlFor="max-clutch-torque">Max Clutch Torque:</label>
+					<p id="max-clutch-torque-unit">Nm</p>
+					<input id="max-clutch-torque" aria-describedby="max-clutch-torque-unit"
 						type="number"
 						defaultValue={transmission.max_clutch_torque}
 						required
@@ -72,7 +72,7 @@ const General = () => {
 					/>
 				</Input>
 				<Input>
-					<table border="1">
+					<table border="1" aria-label="Gear ratios">
 						<thead>
 							Gear Ratios ({transmission.gears.length})
 						</thead>
@@ -80,7 +80,7 @@ const General = () => {
 							<tr>
 								{transmission.gears.map((gear, index) => {
 									return (<td>
-										<input
+										<input aria-label={`Gear ${index + 1} ratio`}
 											type="number"
 											defaultValue={gear}
 											required
@@ -93,20 +93,20 @@ const General = () => {
 									</td>)
 								})}
 								<td>
-									<button onClick={() => {
+									<button type="button" aria-label="Add gear" onClick={() => {
 										// let gears = transmission.gears;
 										transmission.gears.push(1);
 										DB.Thing.ChangeParam({ type: "transmission", name: transmission.name, path: "gears", value: "[" + transmission.gears + "]"});
 										setTransmission(DB.GetTransmission(id));
-									}}><img src={plus}></img></button>
+									}}><img src={plus} alt=""></img></button>
 								</td>
 								<td>
-									<button onClick={() => {
+									<button type="button" aria-label="Remove gear" onClick={() => {
 										// let gears = transmission.gears;
 										transmission.gears.pop();
 										DB.Thing.ChangeParam({ type: "transmission", name: transmission.name, path: "gears", value: "[" + transmission.gears + "]"});
 										setTransmission(DB.GetTransmission(id));
-									}}><img src={minus}></img></button>
+									}}><img src={minus} alt=""></img></button>
 								</td>
 							</tr>
 						</tbody>

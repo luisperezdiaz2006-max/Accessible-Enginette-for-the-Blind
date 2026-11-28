@@ -33,9 +33,9 @@ const Main = () => {
 			<VerticalNav name={engine.name} categories={<EngineNavCategories id={id} />} />
 			<Inputs>
 				<Input>
-					<h1>Stroke:</h1>
-					<p>mm</p>
-					<input
+					<label htmlFor="stroke">Stroke:</label>
+					<p id="stroke-unit">mm</p>
+					<input id="stroke" aria-describedby="stroke-unit"
 						type="number"
 						defaultValue={engine.main.stroke}
 						required
@@ -48,9 +48,9 @@ const Main = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Bore:</h1>
-					<p>mm</p>
-					<input
+					<label htmlFor="bore">Bore:</label>
+					<p id="bore-unit">mm</p>
+					<input id="bore" aria-describedby="bore-unit"
 						type="number"
 						defaultValue={engine.main.bore}
 						required
@@ -63,9 +63,9 @@ const Main = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Rod Length:</h1>
-					<p>mm</p>
-					<input
+					<label htmlFor="rod-length">Rod Length:</label>
+					<p id="rod-length-unit">mm</p>
+					<input id="rod-length" aria-describedby="rod-length-unit"
 						type="number"
 						defaultValue={engine.main.rod_length}
 						required
@@ -78,9 +78,9 @@ const Main = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Rod Mass:</h1>
-					<p>g</p>
-					<input
+					<label htmlFor="rod-mass">Rod Mass:</label>
+					<p id="rod-mass-unit">g</p>
+					<input id="rod-mass" aria-describedby="rod-mass-unit"
 						type="number"
 						defaultValue={engine.main.rod_mass}
 						required
@@ -93,9 +93,9 @@ const Main = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Compression Height:</h1>
-					<p>mm</p>
-					<input
+					<label htmlFor="compression-height">Compression Height:</label>
+					<p id="compression-height-unit">mm</p>
+					<input id="compression-height" aria-describedby="compression-height-unit"
 						type="number"
 						defaultValue={engine.main.compression_height}
 						required
@@ -108,9 +108,9 @@ const Main = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Crank Mass:</h1>
-					<p>kg</p>
-					<input
+					<label htmlFor="crank-mass">Crank Mass:</label>
+					<p id="crank-mass-unit">kg</p>
+					<input id="crank-mass" aria-describedby="crank-mass-unit"
 						type="number"
 						defaultValue={engine.main.crank_mass}
 						required
@@ -123,9 +123,9 @@ const Main = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Flywheel Mass:</h1>
-					<p>kg</p>
-					<input
+					<label htmlFor="flywheel-mass">Flywheel Mass:</label>
+					<p id="flywheel-mass-unit">kg</p>
+					<input id="flywheel-mass" aria-describedby="flywheel-mass-unit"
 						type="number"
 						defaultValue={engine.main.flywheel_mass}
 						required
@@ -138,9 +138,9 @@ const Main = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Flywheel Radius:</h1>
-					<p>mm</p>
-					<input
+					<label htmlFor="flywheel-radius">Flywheel Radius:</label>
+					<p id="flywheel-radius-unit">mm</p>
+					<input id="flywheel-radius" aria-describedby="flywheel-radius-unit"
 						type="number"
 						defaultValue={engine.main.flywheel_radius}
 						required
@@ -153,9 +153,9 @@ const Main = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Piston Mass:</h1>
-					<p>g</p>
-					<input
+					<label htmlFor="piston-mass">Piston Mass:</label>
+					<p id="piston-mass-unit">g</p>
+					<input id="piston-mass" aria-describedby="piston-mass-unit"
 						type="number"
 						defaultValue={engine.main.piston_mass}
 						required
@@ -168,9 +168,9 @@ const Main = () => {
 					/>
 				</Input>
 				<Input>
-					<h1>Piston Blowby:</h1>
-					<p>k_28inH2O</p>
-					<input
+					<label htmlFor="piston-blowby">Piston Blowby:</label>
+					<p id="piston-blowby-unit">k_28inH2O</p>
+					<input id="piston-blowby" aria-describedby="piston-blowby-unit"
 						type="number"
 						defaultValue={engine.main.piston_blowby}
 						required

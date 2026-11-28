@@ -44,7 +44,7 @@ const Vehicles = () => {
 					<Top>
 						<h3>Vehicles</h3>
 						<div>
-							<img src={plus} onClick={toggleIsNewActive} alt="New" />
+							<button type="button" onClick={toggleIsNewActive} aria-label="New vehicle"><img src={plus} alt="" /></button>
 						</div>
 					</Top>
 					<EnginesDiv>

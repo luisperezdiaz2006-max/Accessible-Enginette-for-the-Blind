@@ -44,7 +44,7 @@ const Transmissions = () => {
 					<Top>
 						<h3>Transmissions</h3>
 						<div>
-							<img src={plus} onClick={toggleIsNewActive} alt="New" />
+							<button type="button" onClick={toggleIsNewActive} aria-label="New transmission"><img src={plus} alt="" /></button>
 						</div>
 					</Top>
 					<EnginesDiv>

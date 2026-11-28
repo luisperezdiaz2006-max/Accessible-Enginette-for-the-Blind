@@ -38,15 +38,15 @@ const Banks = () => {
 					<table>
 						<thead>
 							<tr>
-								<td>Cylinders</td>
-								<td>Bank Angle</td>
+								<th scope="col">Cylinders</th>
+								<th scope="col">Bank Angle</th>
 							</tr>
 						</thead>
 						<tbody>
 							{engine.banks.map((value, index) => {
 								return (<tr>
 									<td>
-										<input
+										<input aria-label={`Bank ${index + 1} cylinders`}
 											type="number"
 											defaultValue={value.cylinders}
 											required
@@ -58,7 +58,7 @@ const Banks = () => {
 											}}/>
 									</td>
 									<td>
-										<input
+										<input aria-label={`Bank ${index + 1} bank angle`}
 											type="number"
 											defaultValue={value.bank_angle}
 											required
@@ -73,18 +73,18 @@ const Banks = () => {
 							})}
 							<tr>
 								<td>
-									<button onClick={() => {
+									<button type="button" aria-label="Add bank" onClick={() => {
 										engine.banks.push({ cylinders: 1, bank_angle: 0 });
 										DB.Thing.ChangeParam({ type: "engine", name: engine.name, path: "banks", value: JSON.stringify(engine.banks)});
 										setEngine(DB.GetEngine(id));
-									}}><img src={plus} alt="plus"></img></button>
+									}}><img src={plus} alt=""></img></button>
 								</td>
 								<td>
-									<button onClick={() => {
+									<button type="button" aria-label="Remove bank" onClick={() => {
 										engine.banks.pop();
 										DB.Thing.ChangeParam({ type: "engine", name: engine.name, path: "banks", value: JSON.stringify(engine.banks)});
 										setEngine(DB.GetEngine(id));
-									}}><img src={minus} alt="minus"></img></button>
+									}}><img src={minus} alt=""></img></button>
 								</td>
 							</tr>
 						</tbody>
