@@ -113,7 +113,7 @@ const Generate = () => {
 
                 <button onClick={handleClick}>Generate</button>
                 <br/>
-                <code id="generateLog">
+                <code id="generateLog" role="log" aria-label="Generation log">
                     {generateLog.map(value => {
                         if(value.type === "p") {
                             return (<p key={value.message + Math.random()}>

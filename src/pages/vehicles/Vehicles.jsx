@@ -42,7 +42,7 @@ const Vehicles = () => {
 
 				<Selector>
 					<Top>
-						<h3>Vehicles</h3>
+						<h3 id="things-heading" tabIndex={-1}>Vehicles</h3>
 						<div>
 							<button type="button" onClick={toggleIsNewActive} aria-label="New vehicle"><img src={plus} alt="" /></button>
 						</div>

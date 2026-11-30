@@ -1,6 +1,8 @@
+import { useEffect, useRef } from "react";
 import styled from "styled-components";
 import plus from "../images/plus.svg";
 import DB from "../database/db";
+import { useRestoreFocus } from "../hooks/focus";
 
 const DeleteDiv = styled.div`
 	width: 100%;
@@ -85,6 +87,21 @@ const DeleteThing = ({
 	setClicked,
 	toggleIsDeleteActive,
 }) => {
+	const dialogRef = useRef(null);
+
+	// When this dialog closes, focus goes back to the Delete button
+	// that opened it — or, if the thing was deleted and that button
+	// is gone with its row, to the list's heading.
+	useRestoreFocus("#things-heading");
+
+	// A confirmation that appears on screen has to appear to the
+	// keyboard and the screen reader too: move focus into it.
+	useEffect(() => {
+		if (dialogRef.current) {
+			dialogRef.current.focus();
+		}
+	}, []);
+
 	const handleCloseClick = () => {
 		setClicked(null);
 		toggleIsDeleteActive();
@@ -94,16 +111,52 @@ const DeleteThing = ({
 		DB.Thing.Delete({type, name: clicked});
 		handleCloseClick();
 	};
+
+	// Escape cancels, and Tab stays inside the dialog while it is
+	// open instead of wandering into the page behind it.
+	const handleKeyDown = (e) => {
+		if (e.key === "Escape") {
+			e.stopPropagation();
+			handleCloseClick();
+			return;
+		}
+		if (e.key !== "Tab" || !dialogRef.current) {
+			return;
+		}
+		const focusable = dialogRef.current.querySelectorAll(
+			"button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"
+		);
+		if (focusable.length === 0) {
+			return;
+		}
+		const first = focusable[0];
+		const last = focusable[focusable.length - 1];
+		if (e.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+			e.preventDefault();
+			last.focus();
+		} else if (!e.shiftKey && document.activeElement === last) {
+			e.preventDefault();
+			first.focus();
+		}
+	};
+
 	return (
-		<DeleteDiv>
-			<DeleteConfirmation>
+		<DeleteDiv onKeyDown={handleKeyDown}>
+			<DeleteConfirmation
+				ref={dialogRef}
+				tabIndex={-1}
+				role="alertdialog"
+				aria-modal="true"
+				aria-labelledby="delete-thing-title"
+				aria-describedby="delete-thing-description"
+			>
 				<Top>
-					<h3>{clicked}</h3>
+					<h3 id="delete-thing-title">{clicked}</h3>
 					<button type="button" onClick={handleCloseClick} aria-label="Cancel">
 						<img src={plus} alt="" />
 					</button>
 				</Top>
-				<p>Are you sure you want to delete this engine?</p>
+				<p id="delete-thing-description">Are you sure you want to delete this engine?</p>
 				<button onClick={handleDeleteClick}>Delete</button>
 			</DeleteConfirmation>
 		</DeleteDiv>

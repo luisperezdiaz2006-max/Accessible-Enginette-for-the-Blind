@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import edit from "../images/edit.svg";
 import deleteIcon from "../images/delete.svg";
 import { ThingDiv, Right } from "./Thing";
 import DB from "../database/db";
+import { useRestoreFocus } from "../hooks/focus";
 
 const Left = styled.form`
 	display: flex;
@@ -31,6 +32,17 @@ const Left = styled.form`
 
 const NewThing = ({ type, close, setThings }) => {
 	const [name, setName] = useState("");
+	const inputRef = useRef(null);
+
+	// This form appears at the end of the list when it opens, out of
+	// the way of wherever the user just was: bring them to it, and
+	// put them back on the button that opened it when it closes.
+	useRestoreFocus();
+	useEffect(() => {
+		if (inputRef.current) {
+			inputRef.current.focus();
+		}
+	}, []);
 	const handleNameChange = (e) => {
 		setName(e.target.value);
 		e.target.style.border = "1px solid #8794b0";
@@ -65,6 +77,7 @@ const NewThing = ({ type, close, setThings }) => {
 		<ThingDiv>
 			<Left onSubmit={handleSubmit}>
 				<input
+					ref={inputRef}
 					id="name_input" aria-label="Name"
 					type="text"
 					placeholder="Name"

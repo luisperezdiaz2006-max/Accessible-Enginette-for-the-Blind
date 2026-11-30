@@ -16,7 +16,7 @@ const General = () => {
 
 	useEffect(() => {
 		setTransmission(DB.GetTransmission(id));
-	}, []);
+	}, [id]);
 
 	if (transmission === null) {
 		return (
@@ -54,7 +54,7 @@ const General = () => {
 							db.transmissions[newID] = db.transmissions[id];
 							db.transmissions[id] = undefined;
 							DB.SetDB(db);
-							window.location.pathname = "/transmissions/" + newID + "/edit/general";
+							navigate("/transmissions/" + newID + "/edit/general");
 						}}>
 							Submit
 					</button>

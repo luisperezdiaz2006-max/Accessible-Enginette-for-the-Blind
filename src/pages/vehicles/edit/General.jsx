@@ -14,7 +14,7 @@ const General = () => {
 
 	useEffect(() => {
 		setVehicle(DB.GetVehicle(id));
-	}, []);
+	}, [id]);
 
 	if (vehicle === null) {
 		return (
@@ -52,7 +52,7 @@ const General = () => {
 							db.vehicles[newID] = db.vehicles[id];
 							db.vehicles[id] = undefined;
 							DB.SetDB(db);
-							window.location.pathname = "/vehicles/" + newID + "/edit/general";
+							navigate("/vehicles/" + newID + "/edit/general");
 						}}>
 							Submit
 					</button>

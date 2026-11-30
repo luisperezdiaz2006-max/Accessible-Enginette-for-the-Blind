@@ -42,7 +42,7 @@ const Transmissions = () => {
 
 				<Selector>
 					<Top>
-						<h3>Transmissions</h3>
+						<h3 id="things-heading" tabIndex={-1}>Transmissions</h3>
 						<div>
 							<button type="button" onClick={toggleIsNewActive} aria-label="New transmission"><img src={plus} alt="" /></button>
 						</div>

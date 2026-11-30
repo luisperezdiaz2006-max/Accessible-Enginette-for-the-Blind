@@ -168,7 +168,7 @@ const General = () => {
 
 	useEffect(() => {
 		setEngine(DB.GetEngine(id));
-	}, []);
+	}, [id]);
 
 	if (engine === null) {
 		return (
@@ -207,7 +207,7 @@ const General = () => {
 							db.engines[newID] = db.engines[id];
 							db.engines[id] = undefined;
 							DB.SetDB(db);
-							window.location.pathname = "/engines/" + newID + "/edit/general";
+							navigate("/engines/" + newID + "/edit/general");
 						}}>
 							Submit
 					</button>

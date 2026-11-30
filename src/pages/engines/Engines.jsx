@@ -86,7 +86,7 @@ const Engines = () => {
 
 				<Selector>
 					<Top>
-						<h3>Engines</h3>
+						<h3 id="things-heading" tabIndex={-1}>Engines</h3>
 						<div>
 							<button type="button" onClick={toggleIsNewActive} aria-label="New engine"><img src={plus} alt="" /></button>
 						</div>
